@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ╔══════════════════════════════════════════╗
+  ║        by / Mohammed Ahmed Ezzat         ║
+  ╚══════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=1.5" />
+  <title>GT - Final Question Bank</title>
+  <style>
+    :root {
+      --bg: #0a1120;
+      --bg-secondary: #111d2e;
+      --bg-card: #162033;
+      --bg-hover: #1c2d45;
+      --bg-input: #0d1525;
+      --text: #e8f4f8;
+      --text-secondary: #a0c4d8;
+      --text-muted: #6b8da8;
+      --accent: #38bdf8;
+      --accent2: #2dd4bf;
+      --accent3: #818cf8;
+      --accent-light: rgba(56, 189, 248, 0.12);
+      --accent-hover: #0ea5e9;
+      --accent-glow: rgba(56, 189, 248, 0.35);
+      --gradient-1: linear-gradient(135deg, #38bdf8, #2dd4bf);
+      --gradient-2: linear-gradient(135deg, #0ea5e9, #6366f1);
+      --gradient-3: linear-gradient(135deg, #2dd4bf, #06b6d4);
+      --success: #34d399;
+      --success-light: rgba(52, 211, 153, 0.12);
+      --danger: #f87171;
+      --danger-light: rgba(248, 113, 113, 0.12);
+      --warning: #fbbf24;
+      --warning-light: rgba(251, 191, 36, 0.12);
+      --border: #1e3a50;
+      --border-visible: #2a4a65;
+      --border-light: #162d40;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.4);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.5);
+      --shadow-lg: 0 16px 48px rgba(0,0,0,0.6);
+      --glass-bg: rgba(22, 32, 51, 0.6);
+      --glass-border: rgba(255,255,255,0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    [data-theme="light"] {
+      --bg: #ecf5fa; --bg-secondary: #d9eaf5; --bg-card: #ffffff;
+      --bg-hover: #c5e0f0; --bg-input: #f5fafd; --text: #0a2d42;
+      --text-secondary: #0e4a6b; --text-muted: #4a6d82; --accent: #0284c7;
+      --accent2: #0d9488; --accent3: #4f46e5; --accent-light: rgba(2,132,199,0.08);
+      --accent-hover: #0369a1; --accent-glow: rgba(2,132,199,0.2);
+      --gradient-1: linear-gradient(135deg,#0284c7,#0d9488);
+      --gradient-2: linear-gradient(135deg,#0284c7,#4f46e5);
+      --gradient-3: linear-gradient(135deg,#0d9488,#0891b2);
+      --success: #059669; --success-light: rgba(5,150,105,0.08);
+      --danger: #dc2626; --danger-light: rgba(220,38,38,0.08);
+      --warning: #d97706; --warning-light: rgba(217,119,6,0.08);
+      --border: #b8d4e8; --border-visible: #9ac0d8; --border-light: #d4e6f2;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.04); --shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+      --shadow-lg: 0 8px 24px rgba(0,0,0,0.08); --glass-bg: rgba(255,255,255,0.7);
+      --glass-border: rgba(0,0,0,0.05);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse at 20% 50%, var(--accent-glow) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 20%, rgba(45,212,191,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(56,189,248,0.08) 0%, transparent 50%);
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+      line-height: 1.7; padding: 16px; min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      transition: background 0.4s ease, color 0.4s ease;
+      position: relative; overflow-x: hidden;
+      user-select: none; -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .bismillah {
+      text-align: center; margin-bottom: 16px; padding: 14px 16px;
+      background: var(--bg-card); border-radius: var(--radius-lg);
+      border: 1px solid var(--border-visible); color: var(--text-secondary);
+      font-size: 0.85rem; font-weight: 600; box-shadow: var(--shadow-sm);
+      position: relative; z-index: 1; transition: all 0.4s ease; cursor: default;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .bismillah:hover { box-shadow: 0 0 30px var(--accent-glow), var(--shadow-md); border-color: var(--accent); transform: translateY(-2px); }
+    .container {
+      max-width: 100%; margin: 0 auto; background: var(--glass-bg);
+      backdrop-filter: blur(20px); border-radius: var(--radius-lg); padding: 20px;
+      border: 2px solid var(--border-visible);
+      box-shadow: var(--shadow-lg), inset 0 1px 0 var(--glass-border);
+      position: relative; z-index: 1; transition: all 0.4s ease;
+    }
+    .top-bar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 10px; position: relative; z-index: 2; }
+    .theme-toggle-mini {
+      background: transparent; border: none; width: 34px; height: 34px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1), opacity 0.3s ease;
+      opacity: 0.7; border-radius: 50%; flex-shrink: 0;
+    }
+    .theme-toggle-mini:hover { transform: scale(1.4); opacity: 1; }
+    .theme-toggle-mini:active { transform: scale(0.9); }
+    header { text-align: center; margin-bottom: 18px; padding-bottom: 16px; position: relative; }
+    header::after {
+      content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 200px; height: 2px; border-radius: 2px; animation: lineRainbow 4s linear infinite;
+    }
+    @keyframes lineRainbow {
+      0%   { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+      14%  { background: #2dd4bf; box-shadow: 0 0 10px #2dd4bf; }
+      28%  { background: #34d399; box-shadow: 0 0 10px #34d399; }
+      42%  { background: #fbbf24; box-shadow: 0 0 10px #fbbf24; }
+      57%  { background: #f472b6; box-shadow: 0 0 10px #f472b6; }
+      71%  { background: #818cf8; box-shadow: 0 0 10px #818cf8; }
+      100% { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+    }
+    h1 {
+      font-size: 1.5rem; margin-bottom: 4px; font-weight: 800; letter-spacing: -0.5px;
+      background: linear-gradient(90deg,#38bdf8,#2dd4bf,#34d399,#fbbf24,#f472b6,#818cf8,#38bdf8);
+      background-size: 300% 100%; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; animation: rainbowText 5s linear infinite;
+    }
+    @keyframes rainbowText { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
+    .subtitle { color: var(--text-muted); font-size: 0.78rem; font-weight: 500; }
+    .model-selector-container { margin-bottom: 16px; }
+    .model-selector { display: flex; gap: 4px; background: var(--bg-secondary); padding: 4px; border-radius: var(--radius-md); border: 1px solid var(--border-visible); }
+    .model-btn {
+      flex: 1; padding: 9px 12px; background: transparent; border: none;
+      border-radius: 7px; cursor: pointer; font-weight: 600; font-size: 0.78rem;
+      color: var(--text-secondary); transition: var(--transition); text-align: center;
+    }
+    .model-btn:hover { color: var(--text); background: var(--bg-hover); }
+    .model-btn.active { background: var(--bg-card); color: var(--accent); box-shadow: var(--shadow-sm); border: 1px solid var(--border-visible); font-weight: 700; }
+    .model-select-dropdown {
+      display: none; width: 100%; padding: 10px 14px; background: var(--bg-card);
+      border: 1px solid var(--border-visible); border-radius: var(--radius-md);
+      color: var(--text); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      appearance: none; -webkit-appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23a0c4d8' viewBox='0 0 16 16'%3E%3Cpath d='M8 11L3 6h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 14px center;
+    }
+    .model-select-dropdown:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-light); }
+    .quiz-info {
+      display: flex; justify-content: space-between; align-items: center;
+      background: var(--bg-secondary); padding: 10px 14px; border-radius: var(--radius-md);
+      margin-bottom: 12px; border: 1px solid var(--border-visible);
+      font-size: 0.78rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .quiz-info span { color: var(--accent); font-weight: 700; }
+    .auto-row {
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+      margin-bottom: 12px; padding: 10px 14px; background: var(--bg-secondary);
+      border-radius: var(--radius-md); border: 1px solid var(--border-visible);
+      font-size: 0.78rem; color: var(--text-secondary); flex-wrap: wrap;
+    }
+    .auto-item { display: flex; align-items: center; gap: 6px; }
+    .toggle-switch { position: relative; display: inline-block; width: 38px; height: 20px; }
+    .toggle-switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+      background: var(--border-visible); transition: var(--transition); border-radius: 20px;
+    }
+    .slider:before {
+      content: ""; position: absolute; height: 14px; width: 14px; left: 3px; bottom: 3px;
+      background: #fff; transition: var(--transition); border-radius: 50%; box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    input:checked + .slider { background: var(--gradient-1); }
+    input:checked + .slider:before { transform: translateX(18px); }
+    .auto-label { color: var(--text); font-weight: 600; font-size: 0.7rem; white-space: nowrap; }
+    .progress-indicator { display: flex; justify-content: center; gap: 5px; margin-bottom: 16px; flex-wrap: wrap; }
+    .progress-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--border-visible);
+      cursor: pointer; transition: var(--transition);
+    }
+    .progress-dot:hover { transform: scale(1.3); background: var(--text-muted); }
+    .progress-dot.current { background: var(--gradient-1); box-shadow: 0 0 10px var(--accent-glow); transform: scale(1.35); animation: pulseDot 2s ease-in-out infinite; }
+    @keyframes pulseDot { 0%,100% { box-shadow: 0 0 10px var(--accent-glow); } 50% { box-shadow: 0 0 18px var(--accent-glow); } }
+    .progress-dot.answered { background: var(--accent-hover); }
+    .progress-dot.checked.correct-answer { background: var(--success); box-shadow: 0 0 6px rgba(52,211,153,0.5); }
+    .progress-dot.checked.wrong-answer { background: var(--danger); box-shadow: 0 0 6px rgba(248,113,113,0.5); }
+    .question-container {
+      margin-bottom: 16px; padding: 18px; background: var(--bg-card);
+      border-radius: var(--radius-lg); border: 1px solid var(--border-visible);
+      transition: var(--transition); box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-border);
+    }
+    .question-container:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg), 0 0 25px var(--accent-glow); }
+    .question-container.correct { border-color: var(--success); background: var(--success-light); box-shadow: 0 0 14px rgba(52,211,153,0.2); }
+    .question-container.incorrect { border-color: var(--danger); background: var(--danger-light); box-shadow: 0 0 14px rgba(248,113,113,0.2); }
+    .question-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .question-number { color: var(--text-secondary); font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; gap: 6px; }
+    .pdf-badge {
+      background: var(--accent-light); color: var(--accent); padding: 2px 7px;
+      border-radius: 12px; font-size: 0.62rem; font-weight: 700; border: 1px solid rgba(56,189,248,0.3);
+    }
+    .copy-btn {
+      background: var(--accent-light); color: var(--accent); border: 1px solid rgba(56,189,248,0.25);
+      border-radius: 4px; padding: 3px 7px; font-size: 0.58rem; font-weight: 700;
+      cursor: pointer; transition: var(--transition); white-space: nowrap;
+      width: auto; min-width: unset; max-width: 52px; flex-shrink: 0; text-align: center; line-height: 1.3;
+    }
+    .copy-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); transform: translateY(-1px); box-shadow: 0 3px 8px var(--accent-glow); }
+    .copy-btn.copied { background: var(--success); border-color: var(--success); color: #fff; }
+    .question-text { margin-bottom: 14px; font-size: 0.85rem; color: var(--text); font-weight: 500; white-space: pre-wrap; word-wrap: break-word; }
+    .img-placeholder {
+      margin: 10px 0 14px 0; padding: 18px; background: var(--bg-secondary);
+      border: 2px dashed var(--border-visible); border-radius: var(--radius-md);
+      text-align: center; color: var(--text-muted); font-size: 0.75rem;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .img-placeholder .img-icon { font-size: 2rem; opacity: 0.5; }
+    .img-placeholder .img-label { font-weight: 700; color: var(--text-secondary); font-size: 0.78rem; }
+    .img-placeholder .img-note { font-size: 0.65rem; color: var(--text-muted); }
+    .question-img {
+      width: 100%; max-width: 520px; max-height: 360px; object-fit: contain;
+      border-radius: var(--radius-sm); border: 1px solid var(--border-visible);
+      margin: 10px auto 14px auto; display: block;
+    }
+    .options { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+    .option {
+      padding: 11px 12px; background: var(--bg-secondary); border-radius: var(--radius-sm);
+      cursor: pointer; transition: var(--transition); border: 2px solid transparent;
+      font-size: 0.78rem; display: flex; align-items: center; gap: 10px;
+    }
+    .option:hover { background: var(--bg-card); border-color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+    .option.selected { background: var(--accent-light); border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); }
+    .option.correct { background: var(--success-light); border-color: var(--success); }
+    .option.incorrect { background: var(--danger-light); border-color: var(--danger); }
+    .option-number {
+      background: var(--bg-card); color: var(--text-secondary); width: 26px; height: 26px;
+      border-radius: 6px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.7rem; font-weight: 700; flex-shrink: 0; border: 1px solid var(--border-visible); transition: var(--transition);
+    }
+    .option.selected .option-number { background: var(--gradient-1); color: #fff; border-color: transparent; }
+    .option.correct .option-number { background: var(--success); color: #fff; border-color: var(--success); }
+    .option.incorrect .option-number { background: var(--danger); color: #fff; border-color: var(--danger); }
+    .option-text { flex: 1; color: var(--text); }
+    .check-answer-btn {
+      margin-top: 14px; padding: 11px 18px; background: var(--gradient-1); color: #fff;
+      border: none; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600;
+      transition: var(--transition); font-size: 0.8rem; width: 100%;
+      box-shadow: 0 4px 12px var(--accent-glow); position: relative; overflow: hidden;
+    }
+    .check-answer-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px var(--accent-glow); }
+    .check-answer-btn:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+    .feedback-container {
+      margin-top: 12px; padding: 10px 12px; border-radius: var(--radius-sm);
+      display: none; font-weight: 600; font-size: 0.75rem; animation: slideIn 0.3s ease;
+    }
+    @keyframes slideIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .feedback-correct { background: var(--success-light); border: 1px solid var(--success); color: var(--success); }
+    .feedback-incorrect { background: var(--danger-light); border: 1px solid var(--danger); color: var(--danger); }
+    .controls { display: flex; flex-direction: column; gap: 7px; margin-top: 16px; }
+    .button-row { display: flex; gap: 7px; }
+    button {
+      padding: 10px 10px; border: none; border-radius: var(--radius-sm);
+      cursor: pointer; font-weight: 600; transition: var(--transition); font-size: 0.8rem; flex: 1;
+    }
+    #prev-btn { background: var(--bg-secondary); color: var(--text-secondary); border: 1px solid var(--border-visible); }
+    #prev-btn:hover:not(:disabled) { background: var(--bg-hover); color: var(--text); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    #next-btn { background: var(--gradient-2); color: #fff; box-shadow: 0 4px 12px rgba(56,189,248,0.3); }
+    #next-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(56,189,248,0.5); }
+    #submit-btn { background: var(--gradient-3); color: #fff; width: 100%; font-weight: 700; box-shadow: 0 4px 12px rgba(45,212,191,0.3); }
+    #submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45,212,191,0.5); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; transform: none !important; box-shadow: none !important; }
+    .keyboard-hint {
+      text-align: center; margin-top: 12px; color: var(--text-muted); font-size: 0.65rem;
+      padding: 9px; background: var(--bg-secondary); border-radius: var(--radius-sm);
+      border: 1px solid var(--border-visible); display: block;
+    }
+    .keyboard-hint span {
+      display: inline-block; margin: 0 2px; padding: 2px 6px; background: var(--bg-card);
+      border-radius: 3px; font-weight: 700; color: var(--accent); border: 1px solid var(--border-visible); font-size: 0.6rem;
+    }
+    .results { display: none; margin-top: 14px; }
+    .results > div {
+      background: var(--bg-card); border-radius: var(--radius-lg); padding: 22px;
+      border: 1px solid var(--border-visible); box-shadow: var(--shadow-md), inset 0 1px 0 var(--glass-border);
+    }
+    .results h2 { text-align: center; margin-bottom: 16px; font-size: 1.2rem; }
+    .score {
+      text-align: center; font-size: 2rem; font-weight: 800; margin-bottom: 16px;
+      padding: 14px; border-radius: var(--radius-md); border: 2px solid var(--accent);
+      background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; box-shadow: 0 0 20px var(--accent-glow);
+    }
+    .stats-container { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-bottom: 16px; }
+    .stat-item {
+      padding: 12px 10px; border-radius: var(--radius-sm); text-align: center;
+      font-weight: 700; font-size: 0.74rem; background: var(--bg-secondary);
+      border: 1px solid var(--border-visible); transition: var(--transition);
+    }
+    .stat-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .stat-value { font-size: 1.2rem; font-weight: 800; display: block; margin-bottom: 2px; }
+    .stat-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.3px; color: var(--text-muted); }
+    .stat-correct .stat-value { color: var(--success); }
+    .stat-incorrect .stat-value { color: var(--danger); }
+    .stat-unanswered .stat-value { color: var(--warning); }
+    .stat-percentage .stat-value { background: var(--gradient-1); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .incorrect-answers { margin-top: 14px; }
+    .incorrect-item {
+      margin-bottom: 7px; padding: 12px; background: var(--bg-secondary);
+      border-radius: var(--radius-sm); border-left: 3px solid var(--danger); transition: var(--transition);
+    }
+    .incorrect-item:hover { transform: translateX(3px); }
+    .question-review { margin-bottom: 5px; font-weight: 700; font-size: 0.75rem; color: var(--text); }
+    .your-answer { color: var(--danger); font-size: 0.7rem; }
+    .correct-answer-text { color: var(--success); font-size: 0.7rem; }
+    .restart-btn, .retry-wrong-btn {
+      display: block; margin: 8px auto 0; padding: 11px 18px; width: 100%;
+      max-width: 240px; font-weight: 700; border-radius: var(--radius-sm); font-size: 0.78rem;
+    }
+    .restart-btn { background: var(--gradient-1); color: #fff; box-shadow: 0 4px 12px var(--accent-glow); }
+    .restart-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px var(--accent-glow); }
+    .retry-wrong-btn { background: var(--gradient-3); color: #fff; box-shadow: 0 4px 12px rgba(45,212,191,0.3); }
+    .retry-wrong-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45,212,191,0.5); }
+    @media (pointer: coarse) { .keyboard-hint { display: none !important; } }
+    @media (pointer: fine) { .keyboard-hint { display: block; } }
+    @media (min-width: 769px) { body { padding: 20px 24px; } .container { padding: 24px; } h1 { font-size: 1.6rem; } }
+    @media (max-width: 768px) { body { padding: 12px; } .container { padding: 16px; } h1 { font-size: 1.3rem; } .question-text { font-size: 0.82rem; } }
+    @media (max-width: 600px) { .model-btn { display: none; } .model-select-dropdown { display: block; } .options { grid-template-columns: 1fr; } }
+    @media (max-width: 480px) { body { padding: 6px; } .container { padding: 12px; } .quiz-info { flex-direction: column; gap: 6px; text-align: center; } .stats-container { grid-template-columns: 1fr; } .auto-row { flex-direction: column; gap: 8px; } .bismillah { font-size: 0.75rem; padding: 10px 12px; } h1 { font-size: 1.2rem; } .question-container { padding: 14px; } .option { padding: 10px; font-size: 0.74rem; } }
+    @media print { body { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="bismillah">إِنَّ اللَّهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ ۚ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا</div>
+  <div class="container">
+    <div class="top-bar">
+      <button class="theme-toggle-mini" id="theme-toggle" onclick="toggleTheme()" title="Switch theme"><span id="theme-icon">☀️</span></button>
+    </div>
+    <header>
+      <h1>Graph Theory</h1>
+      <div class="subtitle"> by / Mohammed Ahmed Ezzat  </div>
+    </header>
+    <div class="model-selector-container">
+      <div class="model-selector" id="model-buttons">
+        <div class="model-btn active" data-model="modelA">Model A (51 Q)</div>
+        <div class="model-btn" data-model="modelB">Model B (53 Q)</div>
+        <div class="model-btn" data-model="modelC">Mid 2026 (20 Q)</div>
+      </div>
+      <select class="model-select-dropdown" id="model-dropdown">
+        <option value="modelA">Model A — 51 Questions</option>
+        <option value="modelB">Model B — 53 Questions</option>
+        <option value="modelC">Mid 2026 — 20 Questions</option>
+      </select>
+    </div>
+    <div class="quiz-info">
+      <div>📋 Total: <span id="total-questions">0</span> questions</div>
+      <div>📍 Current: <span id="current-question">1</span></div>
+    </div>
+    <div class="auto-row">
+      <div class="auto-item">
+        <span>Auto Check</span>
+        <label class="toggle-switch"><input type="checkbox" id="auto-check-toggle"/><span class="slider"></span></label>
+        <span class="auto-label" id="auto-check-status">OFF</span>
+      </div>
+      <div class="auto-item">
+        <span>Auto Next</span>
+        <label class="toggle-switch"><input type="checkbox" id="auto-next-toggle"/><span class="slider"></span></label>
+        <span class="auto-label" id="auto-next-status">OFF</span>
+      </div>
+    </div>
+    <div class="progress-indicator" id="progress-indicator"></div>
+    <div id="quiz-container">
+      <div class="question-container" id="question-container">
+        <div class="question-header">
+          <div class="question-number">Question <span id="q-number">1</span> <span class="pdf-badge">Q#<span id="pdf-id-header">1</span></span></div>
+          <button class="copy-btn" id="copy-question-btn">📋 Copy</button>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div id="img-area"></div>
+        <div id="options-container"></div>
+        <button id="check-answer-btn" class="check-answer-btn">Check Answer</button>
+        <div id="feedback-container" class="feedback-container"></div>
+      </div>
+      <div class="controls">
+        <div class="button-row">
+          <button id="prev-btn" disabled>← Previous</button>
+          <button id="next-btn">Next →</button>
+        </div>
+        <button id="submit-btn">Submit Quiz</button>
+      </div>
+      <div class="keyboard-hint">
+        <span>← →</span> Navigate &nbsp; <span>1-4</span> Select &nbsp; <span>C</span> Check &nbsp; <span>Enter</span> Submit
+      </div>
+    </div>
+    <div id="results" class="results">
+      <div>
+        <h2>🏆 Quiz Results</h2>
+        <div class="score"><span id="score-value">0</span> / <span id="total-score">0</span></div>
+        <div class="stats-container">
+          <div class="stat-item stat-correct"><span class="stat-value" id="stat-correct">0</span><span class="stat-label">Correct</span></div>
+          <div class="stat-item stat-incorrect"><span class="stat-value" id="stat-incorrect">0</span><span class="stat-label">Incorrect</span></div>
+          <div class="stat-item stat-unanswered"><span class="stat-value" id="stat-unanswered">0</span><span class="stat-label">Unanswered</span></div>
+          <div class="stat-item stat-percentage"><span class="stat-value" id="stat-percentage">0%</span><span class="stat-label">Score</span></div>
+        </div>
+        <div id="incorrect-answers" class="incorrect-answers"></div>
+        <button id="retry-wrong-btn" class="retry-wrong-btn" style="display:none;">🔄 Retry Wrong Answers</button>
+        <button id="restart-btn" class="restart-btn">🔄 Restart Quiz</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+// ==================== SECURITY ====================
+(function() {
+  const bk = ["F12","F1","F5","F6","F7","F8","F9","F10","F11"];
+  document.addEventListener("contextmenu", e => e.preventDefault());
+  document.addEventListener("keydown", function(e) {
+    if (bk.includes(e.key)) { e.preventDefault(); return false; }
+    if ((e.ctrlKey||e.metaKey) && e.shiftKey && "IJCRKE".includes(e.key.toUpperCase())) { e.preventDefault(); return false; }
+    if ((e.ctrlKey||e.metaKey) && "USPH".includes(e.key.toUpperCase())) { e.preventDefault(); return false; }
+  });
+  setInterval(function() {
+    const s = performance.now(); debugger; const e = performance.now();
+    if (e - s > 100) document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-size:2rem;color:#fff;background:#000;">🚫 Access Denied</div>';
+  }, 1000);
+})();
+
+// ==================== THEME TOGGLE ====================
+function toggleTheme() {
+  const h = document.documentElement;
+  const c = h.getAttribute('data-theme');
+  const n = c === 'light' ? null : 'light';
+  h.setAttribute('data-theme', n || '');
+  localStorage.setItem('gt_quiz_theme', n || 'dark');
+  document.getElementById('theme-icon').textContent = n === 'light' ? '🌙' : '☀️';
+}
+const st = localStorage.getItem('gt_quiz_theme') || 'dark';
+if (st === 'light') { document.documentElement.setAttribute('data-theme', 'light'); document.getElementById('theme-icon').textContent = '🌙'; }
+
+// ==================== QUIZ DATA ====================
+(function() {
+
+// ─────────────────────────────────────────────
+// MODEL A  — Questions 1 → 52  (Total: 51)
+// الصور تبدأ من picture1.jpg وتتزايد +1 مع كل صورة (سواء صورة سؤال أو صورة اختيار)
+// ─────────────────────────────────────────────
+const mA = [
+  { qNum:1,  q:"A tree with n nodes must contain ....... Edges",
+    opts:["n","n-1","n-2","n/2"], ans:"n-1" },
+
+  { qNum:2,  q:"Vertex",
+    opts:["a line connecting two vertices","a point","an edge","an edge that starts and ends at the same vertex"], ans:"a point" },
+
+  { qNum:3,  q:"Adjacent vertices",
+    opts:["are connected to every other vertex in the graph","are connected by at least one edge","are in a loop together","make a multigraph"], ans:"are connected by at least one edge" },
+
+  { qNum:4,  q:"A loop is when",
+    opts:["there is a path going from a vertex back to itself","an edge that starts and ends at the same vertex","if it were removed, the graph would be disconnected","connects two vertices to each other"], ans:"an edge that starts and ends at the same vertex" },
+
+  { qNum:5,  q:"A path is",
+    opts:["an edge that starts and ends at the same vertex","a connection between two vertices","a series of consecutive edges in which no edge is repeated","a complete graph"], ans:"a series of consecutive edges in which no edge is repeated" },
+
+  { qNum:6,  q:"A graph is connected if",
+    opts:["each vertex can reach any other vertex","each vertex is adjacent to every other vertex","all the vertices are odd","the length of all the edges are equal"], ans:"each vertex can reach any other vertex" },
+
+  // Q7 – صورة (picture1.jpg)
+  { qNum:7,  q:"What is the degree of vertex 4?",
+    opts:["3","1","5","4"], ans:"3",
+    img:"picture1.jpg", imgPage:3 },
+
+  // Q8 – صورة (picture2.jpg)
+  { qNum:8,  q:"The graph is an example of a",
+    opts:["Path","Bipartite Graph","Circuit","Complete Graph"], ans:"Complete Graph",
+    img:"picture2.jpg", imgPage:3 },
+
+  // Q9 – الاختيارات صور (picture3.jpg, picture4.jpg, picture5.jpg, picture6.jpg)
+  { qNum:9,  q:"Which graph is not a complete graph?",
+    opts:["a","b","c","d"],
+    optsImages:["picture3.jpg","picture4.jpg","picture6.jpg","picture7.jpg"],
+    ans:"d", img:null, imgPage:4 },
+
+  { qNum:10, q:"An edge that begins and ends at the same vertex.",
+    opts:["Multiple edges","Vertices","Loop","Node"], ans:"Loop" },
+
+  // Q11 – صورة (picture7.jpg)
+  { qNum:11, q:"Which of the following is not a path from D to A",
+    opts:["DCA","DEDCCA","DECDA","DEDCCA , DECDA"], ans:"DEDCCA , DECDA",
+    img:"picture8.jpg", imgPage:4 },
+    
+
+  // Q12 – صورة (picture8.jpg)
+  { qNum:12, q:"Which of the following is possible for the graph?",
+    opts:["Euler Path","Euler Circuit","Hamilton Path","None of the above"], ans:"None of the above",
+    img:"picture9.png", imgPage:4 },
+
+  { qNum:13, q:"The number of vertices in a graph is called-----",
+    opts:["Size","Order","Length","Area"], ans:"Order" },
+
+  { qNum:14, q:"If I want to travel every edge once and only once (no repetition), this path is called",
+    opts:["Simple graph","Hamiltonian path","Complete graph","Eulerian path"], ans:"Eulerian path" },
+
+  { qNum:15, q:"A path that starts and ends at the same vertex and does not repeat any edges",
+    opts:["Simple circuit","Path","Simple path","Length"], ans:"Simple circuit" },
+
+  // Q16 – صورة (picture10.png)
+  { qNum:16, q:"What is the weight of the shortest path from A to F",
+    opts:["5","7","9","11"], ans:"7",
+    img:"picture10.png", imgPage:5 },
+
+  // Q17 – صورة (picture11.jpg)
+  { qNum:17, q:"Which describes the edges of the graph?",
+    opts:["{A,B},{A,C},{A,E},{B,C},{B,E}","{A,B,C,D,E}","{A,B},{A,C},{A,E},{B,C},{B,E},{C,D}","{A,B},{A,C},{A,E}"], ans:"{A,B},{A,C},{A,E},{B,C},{B,E},{C,D}",
+    img:"picture11.jpg", imgPage:6 },
+
+  // Q18 – صورة (picture12.jpg)
+  { qNum:18, q:"The following graph is",
+    opts:["Planar Graph","Complete Graph","Regular Graph","None of these"], ans:"Planar Graph",
+    img:"picture12.jpg", imgPage:6 },
+
+  { qNum:19, q:"In mathematics, graph theory is the study of graphs, which are mathematical structures used to model pairwise relations between-",
+    opts:["Files","Links","Objects","Data"], ans:"Objects" },
+
+  // Q20 – صورة (picture13.png)
+  { qNum:20, q:"The graph represents the following vocabulary term.",
+    opts:["Cycle","Path","Complete Graph","Complete Bipartite Graph"], ans:"Cycle",
+    img:"picture13.png", imgPage:6 },
+
+  // Q21 – صورة (picture14.png)
+  { qNum:21, q:"The diagram shows graph G. Which of the following is not the subgraph of graph G.",
+    opts:["a","b","c","d"], ans:"a",
+    img:"picture14.png", imgPage:7 },
+
+  // Q22 – صورة (picture15.png)
+  { qNum:22, q:"Which of the graphs below is a spanning tree of this connected graph?",
+    opts:["a","b","c","d"], ans:"a",
+    img:"picture15.png", imgPage:7 },
+
+  // Q23 – صورة (picture16.png)
+  { qNum:23, q:"The following information is about a graph G(V, E). Which of the following does not represent graph G.\nV={1,2,3,4,5} E={(1,1),(2,1),(3,1),(3,4),(4,5),(5,4)}",
+    opts:["a","b","c","d"], ans:"d",
+    img:"picture16.png", imgPage:7 },
+
+  // Q24 – صورة (picture18.png)
+  { qNum:24, q:"Which of the following graphs is isomorphic to the given graph?",
+    opts:["a","b","c","d","a , b"], ans:"a , b",
+    img:"picture18.png", imgPage:8 },
+
+  { qNum:25, q:"An edge that begins and ends at the same vertex.",
+    opts:["Multiple edges","Vertices","Loop","Node"], ans:"Loop" },
+
+  // Q26 – صورة (picture19.jpg)
+  { qNum:26, q:"With breadth-first traversal, which node will be visited next?",
+    opts:["C","F","G","Ended"], ans:"C",
+    img:"picture19.jpg", imgPage:8 },
+
+  // Q27 – صورة (picture20.jpg)
+  { qNum:27, q:"Which of the following beginnings to a graph traversal would not be correct for depth-first?",
+    opts:["ABCG","ADF","AEDF","ABDC"], ans:"ABDC",
+    img:"picture20.jpg", imgPage:8 },
+
+  // Q28 – صورة (picture19.jpg)
+  { qNum:28, q:"A has been visited. What happens next?",
+    opts:["Visit B","Visit D","Visit E","Visit C"], ans:"Visit B",
+    img:"picture21.jpg", imgPage:9 },
+
+  { qNum:29, q:"Dijkstra's Algorithm cannot be applied on…",
+    opts:["Directed and weighted graphs","Graphs having negative weight function","Unweighted graphs","Undirected and unweighted graphs"], ans:"Graphs having negative weight function" },
+
+  { qNum:30, q:"Which type of graph has all the vertex of the first set connected to all the vertex of the second set?",
+    opts:["Regular Graph","Bipartite Graph","Wheel","Complete Bipartite Graph"], ans:"Complete Bipartite Graph" },
+
+  { qNum:31, q:"... is a particular position that is located in a space",
+    opts:["point","Space","Graph","Line"], ans:"point" },
+
+  { qNum:32, q:"A graph in which every pair of vertices is joined by exactly one edge.....",
+    opts:["Directed Graph","Trivial Graph","Null graph","Complete graph"], ans:"Complete graph" },
+
+  { qNum:33, q:"... is a graph in which any path does not exist between every pair of vertices.",
+    opts:["simple graph","Complete Graph","Disconnected graph","Directed Graph"], ans:"Disconnected graph" },
+
+  { qNum:34, q:"... is a graph in which the degree of all the vertices is the same",
+    opts:["regular Graph","cyclic Graph","acyclic graph","cyclic Graph"], ans:"regular Graph" },
+
+  { qNum:35, q:"... is a graph in which the vertex set can be partitioned into two sets such that edges only go between sets, not within them",
+    opts:["Bipartite Graph","complete bipartite","Regular graph","Complete graph"], ans:"Bipartite Graph" },
+
+  // Q36 – صورة (picture20.jpg)
+  { qNum:36, q:"It's a ........ graph + ............. graph",
+    opts:["Complete, Cycle","Complete, Planar","Cycle, Regular","Bipartite, Complete"], ans:"Bipartite, Complete",
+    img:"picture22.jpg", imgPage:11 },
+
+  { qNum:37, q:"In Star Graph, all the ...........are connected to a single vertex.",
+    opts:["(n-1) vertices","(n-1) edges","n/2 vertices","2n edges"], ans:"(n-1) vertices" },
+
+  { qNum:38, q:"A graph that cannot be drawn without at least one pair of its crossing edges is known as",
+    opts:["Planar Graph","Non-planar Graph","Cycle Graph","Acycle Graph"], ans:"Non-planar Graph" },
+
+  { qNum:39, q:"............. is one that consists of some of the vertices of the original graph and all of the edges that connect them in the original.",
+    opts:["A vertex-induced subgraph","An edge-induced subgraph","Planar Graph","Non-Planar Graph"], ans:"A vertex-induced subgraph" },
+
+  // Q40 – محذوف
+
+  // Q41 – صورة (picture21.jpg)
+  { qNum:41, q:"What is the degree of Vertex D?",
+    opts:["1","3","4","5"], ans:"5",
+    img:"picture23.jpg", imgPage:12 },
+
+  { qNum:42, q:"The degree of each vertex in Kn, is",
+    opts:["n-1","n","n-2","2n-1"], ans:"n-1" },
+
+  { qNum:43, q:"A tree with 'n' vertices has…edges",
+    opts:["nC2","nP2","n-1","n!"], ans:"n-1" },
+
+  { qNum:44, q:"If a Graph with all vertices are of the same degree then it is called as",
+    opts:["Bipartite","Completely bipartite","Proper subgraph","Regular"], ans:"Regular" },
+
+  { qNum:45, q:"A graph consists of........ sets",
+    opts:["One","Two","Three","Four"], ans:"Two" },
+
+  { qNum:46, q:"A path is a sequence of a ...... in a graph.",
+    opts:["Vertices","Edges","Supgraphs","Cycles"], ans:"Vertices" },
+
+  { qNum:47, q:"A self-edge is also called a",
+    opts:["Cycle","Loop","multigraph","Circuit"], ans:"Loop" },
+
+  { qNum:48, q:"A connected undirected graph that has n-vertices and exactly.... Edges",
+    opts:["N","n-1","n/2","2n"], ans:"n-1" },
+
+  { qNum:49, q:"The …... of a weighted graph have numeric labels.",
+    opts:["vertices","cycles","paths","edges"], ans:"edges" },
+
+  { qNum:50, q:"If for some positive integer k, the degree of vertex d(v)=k for every vertex v of the graph G, then G is called",
+    opts:["A K graph","Empty graph","K-regular graph","All of the above"], ans:"K-regular graph" },
+
+  { qNum:51, q:"What is the degree of the isolated vertex in the graph",
+    opts:["Zero","One","Two","Three"], ans:"Zero" },
+
+  { qNum:52, q:"How many maximum edges include in a simple graph with 5 vertices?",
+    opts:["11","12","10","15"], ans:"10" },
+];
+
+// ─────────────────────────────────────────────
+// MODEL B  — Questions 53 → 106  (Total: 53)
+// الصور تكمل من آخر رقم في Model A (picture22.jpg)
+// ─────────────────────────────────────────────
+const mB = [
+  { qNum:53, q:"How many edges in the complete bipartite graph K3,5",
+    opts:["16","15","8","none of these"], ans:"15" },
+
+  { qNum:54, q:"In a tree, the degree of a leaf is...",
+    opts:["1","2","5","0"], ans:"1" },
+
+  // Q55 – صورة (picture22.jpg)
+  { qNum:55, q:"Number of edges in W4?",
+    opts:["4","5","6","7"], ans:"6",
+    img:"picture40.png", imgPage:15 },
+
+  { qNum:56, q:"The maximum number of edges in a bipartite graph with n vertices is",
+    opts:["N²/4","N-1","2N-1","N"], ans:"N²/4" },
+
+  // Q57 – محذوف
+
+  // Q58 – صورة (picture23.jpg)
+  { qNum:58, q:"It's a.... representation",
+    opts:["Incidence Matrix","Adjacency Matrix","Adjacency list","Incidence list"], ans:"Incidence Matrix",
+    img:"picture24.jpg", imgPage:16 },
+
+  { qNum:59, q:"……… is an undirected, disconnected, acyclic graph",
+    opts:["Walk","Tree","Forest","Path"], ans:"Forest" },
+
+  { qNum:60, q:"The number of elements in the adjacency matrix of a graph having 7 vertices is………...",
+    opts:["7","14","36","49"], ans:"49" },
+
+  { qNum:61, q:"Which of these adjacency matrices represents a simple graph?",
+    opts:["[[1,0,0],[0,1,0],[0,1,1]]","[[1,1,1],[1,1,1],[1,1,1]]","[[0,0,1],[0,0,0],[0,0,1]]","[[0,0,1],[1,0,1],[1,0,0]]"], ans:"[[0,0,1],[1,0,1],[1,0,0]]" },
+
+  // Q62 – صورة (picture24.jpg)
+  { qNum:62, q:"Which of the following graphs are isomorphic to each other?",
+    opts:["fig 1 and fig 2","fig 2 and fig 3","fig 1 and fig 3","fig 1, fig 2, and fig 3"], ans:"fig 1, fig 2, and fig 3",
+    img:"picture25.jpg", imgPage:17 },
+
+  { qNum:63, q:"The minimum eccentricity from all the vertices is considered as the",
+    opts:["Radius","Diameter","Central Point","Circumference"], ans:"Radius" },
+
+  { qNum:64, q:"If e(V) = r(V), then 'V' is the………. of the Graph 'G'.",
+    opts:["Radius","Diameter","Central Point","Circumference"], ans:"Central Point" },
+
+  // Q65 – صورة (picture25.jpg)
+  { qNum:65, q:"The following shows a……",
+    opts:["Trail","Path","Circuit","Cycle"], ans:"Trail",
+    img:"picture26.jpg", imgPage:18 },
+
+  { qNum:66, q:"If for some positive integer k, the degree of vertex d(v)= k for every vertex v of the graph G, then G is called...?",
+    opts:["K-regular graph","K graph","All of the above","Empty graph"], ans:"K-regular graph" },
+
+  { qNum:67, q:"The degree of any vertex of graph is .... ?",
+    opts:["The number of edges incident with the vertex","Number of vertices adjacent to that vertex","Number of vertex in a graph","None of the above"], ans:"The number of edges incident with the vertex" },
+
+  { qNum:68, q:"A graph is a collection of .... ?",
+    opts:["Row and columns","Equations","Vertices and edges","None of these"], ans:"Vertices and edges" },
+
+  { qNum:69, q:"Radius of a graph, denoted by rad(G) is defined by...?",
+    opts:["min (d(u,v): u belongs to v, u does not equal to v)","max (d(u,v): u belongs to v, u does not equal to v)","min (e(v): v belongs to V)","max (e(v): v belongs to V)"], ans:"min (e(v): v belongs to V)" },
+
+  { qNum:70, q:"Eccentricity of a vertex denoted by e(v) is defined by...?",
+    opts:["min (d(u,v): u belongs to v, u does not equal to v)","max (d(u,v): u belongs to v, u does not equal to v): where d(u,v) is the distance","Both A and B","None of these"], ans:"max (d(u,v): u belongs to v, u does not equal to v): where d(u,v) is the distance" },
+
+  { qNum:71, q:"A graph G is called a..... if it is a connected acyclic graph?",
+    opts:["Not a graph","Tree","Regular graph","Cyclic graph"], ans:"Tree" },
+
+  { qNum:72, q:"A graph with no edges is known as empty graph. Empty graph is also known as…?",
+    opts:["Regular graph","Bipartite graph","Trivial graph","None of these"], ans:"Trivial graph" },
+
+  { qNum:73, q:"A graph with all vertices having equal degree is known as…..?",
+    opts:["Multi Graph","Complete Graph","Simple Graph","Regular Graph"], ans:"Regular Graph" },
+
+  { qNum:74, q:"In a graph if e=(u,v) means",
+    opts:["v is edge and u is node","v is node and u is edge","e begins at u and ends at v","u is adjacent to v but v is not adjacent to u"], ans:"e begins at u and ends at v" },
+
+  // Q75 – صورة (picture26.jpg)
+  { qNum:75, q:"In the given graph identify the cut vertices.",
+    opts:["B and E","C and B","A and E","C and D"], ans:"C and B",
+    img:"picture27.jpg", imgPage:20 },
+
+  { qNum:76, q:"Number of edges incident with the vertex V is called?",
+    opts:["Degree of a Vertex","Handshaking Lemma","Degree of a Graph","None of the above"], ans:"Degree of a Vertex" },
+
+  { qNum:77, q:"The degree of any vertex of graph is",
+    opts:["Number of vertices adjacent to that vertex","Number of vertex in a graph","The number of edges incident with vertex","None of the above"], ans:"The number of edges incident with vertex" },
+
+  { qNum:78, q:"If in a graph multiple edges between the same set of vertices are allowed, it is called?",
+    opts:["Hamiltonian Graphs","Euler Graphs","Multi graph","Simple graph"], ans:"Multi graph" },
+
+  { qNum:79, q:"A graph is a collection of....?",
+    opts:["Row and columns","Equations","Vertices and edges","None of the above"], ans:"Vertices and edges" },
+
+  { qNum:80, q:"What is Null Graph?",
+    opts:["null graph has no even vertex","null graph has no odd vertex","null graph has no edges","None of the above"], ans:"null graph has no edges" },
+
+  { qNum:81, q:"A simple graph has no loops. What other property must a simple graph have?",
+    opts:["It must have at least one vertex.","It must be undirected.","It must be directed.","It must have no multiple edges."], ans:"It must have no multiple edges." },
+
+  { qNum:82, q:"A graph G is called a ...... if it is a connected acyclic graph?",
+    opts:["Not a graph","Tree","Regular graph","Cyclic graph"], ans:"Tree" },
+
+  { qNum:83, q:"A graph with no edges is known as empty graph. Empty graph is also known as...?",
+    opts:["Trivial graph","Bipartite graph","Regular graph","None of these"], ans:"Trivial graph" },
+
+  { qNum:84, q:"If for some positive integer k, degree of vertex d(v)=k for every vertex v of the graph G, then G is called...?",
+    opts:["K-regular graph","K graph","All of above","Empty graph"], ans:"K-regular graph" },
+
+  { qNum:85, q:"The maximum degree of any vertex in a simple graph with n vertices is",
+    opts:["n","2n-1","n+1","n-1"], ans:"n-1" },
+
+  // Q86 – صورة (picture27.jpg)
+  { qNum:86, q:"Which set represents the vertices of the graph?",
+    opts:["{1,2},{2,3},{2,4},{4,5},{4,6},{6,7}","{1,2,3,4,5,6,7}","{1,2,3,4,5,6}","None of the above"], ans:"{1,2,3,4,5,6,7}",
+    img:"picture28.jpg", imgPage:23 },
+
+  // Q87 – صورة (picture28.jpg)
+  { qNum:87, q:"What is the degree of vertex D?",
+    opts:["4","3","2","1"], ans:"2",
+    img:"picture29.png", imgPage:23 },
+
+  { qNum:88, q:"In a graph if e=(u,v) means",
+    opts:["e begins at u and ends at v","u is adjacent to v but v is not adjacent to u","v is edge and u is node","v is node and u is edge"], ans:"e begins at u and ends at v" },
+
+  // Q89 – صورة (picture29.png)
+  { qNum:89, q:"The graph represents the following vocabulary term.",
+    opts:["Complete Graph","Path","Cycle","None of the above"], ans:"Cycle",
+    img:"picture30.png", imgPage:24 },
+
+  { qNum:90, q:"If a graph has a number associated with each edge then the graph is called a ...?",
+    opts:["Digraph","Weighted graph","Directed Graph","Network"], ans:"Weighted graph" },
+
+  { qNum:91, q:"In the Graph Theory, a graph needs to have a minimum of ___ nodes and ___ edges.",
+    opts:["2;2","2;1","1;1","1;0"], ans:"1;0" },
+
+  { qNum:92, q:"A graph G is called a ..... if it is a connected acyclic graph?",
+    opts:["Tree","Not a graph","Regular graph","Cyclic graph"], ans:"Tree" },
+
+  { qNum:93, q:"In the Graph Theory, a graph needs to have a minimum of …….nodes and ……..edges.",
+    opts:["1;1","1;0","2;2","2;1"], ans:"1;0" },
+
+  // Q94 – صورة (picture30.png)
+  { qNum:94, q:"Which describes the edges of the graph?",
+    opts:["{A,B},{A,C},{A,E},{B,C},{B,E}","{A,B},{A,C},{A,E}","{A,B},{A,C},{A,E},{B,C},{B,E},{C,D}","A,B,C,D,E"], ans:"{A,B},{A,C},{A,E},{B,C},{B,E},{C,D}",
+    img:"picture31.jpg", imgPage:25 },
+
+  { qNum:95, q:"If a connected graph G becomes disconnected by deleting only one edge, then that edge is called",
+    opts:["Trail","Bridge","Path","Node"], ans:"Bridge" },
+
+  { qNum:96, q:"The maximum degree of any vertex in a simple graph with n vertices is",
+    opts:["n","2n-1","n+1","n-1"], ans:"n-1" },
+
+  // Q97 – صورة (picture31.jpg)
+  { qNum:97, q:"What is the degree of vertex D?",
+    opts:["3","2","1","4"], ans:"2",
+    img:"picture32.png", imgPage:26 },
+
+  { qNum:98, q:"If a graph has a number associated with each edge then the graph is called a ... ?",
+    opts:["Weighted graph","Directed Graph","Network","Digraph"], ans:"Weighted graph" },
+
+  // Q99 – صورة (picture32.jpg)
+  { qNum:99, q:"Which vocabulary term describes the graph?",
+    opts:["path","circuit","polygon","complete graph"], ans:"path",
+    img:"picture33.jpg", imgPage:26 },
+
+  { qNum:100, q:"What is the number of edges present in a complete graph having n vertices?",
+    opts:["n","(n*(n-1))/2","(n*(n+1))/2","n+1"], ans:"(n*(n-1))/2" },
+
+  { qNum:101, q:"What is the degree of complete graph?",
+    opts:["n","n-1","1","0"], ans:"n-1" },
+
+  { qNum:102, q:"A simple graph has no loops. What other property must a simple graph have?",
+    opts:["It must have no multiple edges.","It must have at least one vertex.","It must be undirected.","It must be directed."], ans:"It must have no multiple edges." },
+
+  { qNum:103, q:"If every vertex in G is connected with other vertices then graph is called",
+    opts:["A complete graph","An empty graph","A bipartite","A cycle graph"], ans:"A complete graph" },
+
+  { qNum:104, q:"If in a graph multiple edges between the same set of vertices are allowed, it is called?",
+    opts:["Simple graph","Hamiltonian Graphs","Euler Graphs","Multi graph"], ans:"Multi graph" },
+
+  { qNum:105, q:"A graph is a collection of....?",
+    opts:["Equations","Row and columns","Vertices and edges","None of the above"], ans:"Vertices and edges" },
+
+  { qNum:106, q:"What is Null Graph?",
+    opts:["null graph has no odd vertex","null graph has no edges","null graph has no nodes","null graph has no even vertex"], ans:"null graph has no edges" },
+];
+const mC = [
+  { qNum:1, q:"Which vocabulary term describes the graph?", opts:["polygon","circuit","path","complete graph"], ans:"path", img:"picture33.jpg", imgPage:1 },
+  { qNum:2, q:"Which describes the edges of the graph?", opts:["{A,B},{A,C},{A,E},{B,C},{B,E}","{A,B},{A,C},{A,E},{B,C},{B,E},{C,D}","A,B,C,D,E","{A,B},{A,C},{A,E}"], ans:"{A,B},{A,C},{A,E},{B,C},{B,E},{C,D}", img:"picture31.jpg", imgPage:2 },
+  { qNum:3, q:"What is the degree of vertex E?", opts:["3","2","4","1"], ans:"4", img:"picture35.png", imgPage:3 },
+  { qNum:4, q:"The graph represents the following vocabulary term.", opts:["Complete Bipartite Graph","Cycle","Complete Graph","Path"], ans:"Cycle", img:"picture30.png", imgPage:4 },
+  { qNum:5, q:"Which notation is correct for the complete bipartite graph?", opts:["K2,3","K3","K2","K1,3"], ans:"K2,3", img:"picture36.png", imgPage:5 },
+  { qNum:6, q:"Which vertices are adjacent to E?", opts:["B","A,B,C,D,F,G","B and C","B,C,D,and A"], ans:"B and C", img:"picture45.png", imgPage:6 },
+  { qNum:7, q:"If in a graph multiple edges between the same set of vertices are allowed, it is called?", opts:["Euler Graphs","Multi graph","Simple graph","Hamiltonian Graphs"], ans:"Multi graph" },
+  { qNum:8, q:"A graph is a collection of.... ?", opts:["Equations","Vertices and edges","Row and columns"], ans:"Vertices and edges" },
+  { qNum:9, q:"What is Null Graph?", opts:["null graph has no nodes","null graph has no even vertex","null graph has no odd vertex","null graph has no edges"], ans:"null graph has no edges" },
+  { qNum:10, q:"A simple graph has no loops. What other property must a simple graph have?", opts:["It must have no multiple edges.","It must have at least one vertex.","It must be undirected.","It must be directed."], ans:"It must have no multiple edges." },
+  { qNum:11, q:"In the Graph Theory, a graph need to have a minimum of ___ nodes and ___ edges.", opts:["2;1","1;1","1;0","2;2"], ans:"1;0" },
+  { qNum:12, q:"If a connected graph G becomes disconnected by deleting only one edge, then that edge is called", opts:["Path","Bridge","Trail","node"], ans:"Bridge" },
+  { qNum:13, q:"A graph with no edges is known as empty graph. Empty graph is also known as... ?", opts:["Trivial graph","None of these","Bipartite graph","Regular graph"], ans:"Trivial graph" },
+  { qNum:14, q:"If for some positive integer k, degree of vertex d(v)=k for every vertex v of the graph G, then G is called... ?", opts:["K graph","All of above","Empty graph","K-regular graph"], ans:"K-regular graph" },
+  { qNum:15, q:"The maximum degree of any vertex in a simple graph with n vertices is", opts:["n","2n-1","n+1","n-1"], ans:"n-1" },
+  { qNum:16, q:"The degree of any vertex of graph is .... ?", opts:["The number of edges incident with vertex","Number of vertices adjacent to that vertex","Number of vertex in a graph"], ans:"The number of edges incident with vertex" },
+  { qNum:17, q:"A graph with no self-loops and no multiple edges is called:", opts:["Connected graph","Simple graph","Directed graph","Eulerian graph"], ans:"Simple graph" },
+  { qNum:18, q:"In a directed graph, an edge has:", opts:["Two directions","One direction","No direction","Infinite directions"], ans:"One direction" },
+  { qNum:19, q:"What is the degree of complete graph?", opts:["1","n-1","n","0"], ans:"n-1" },
+  { qNum:20, q:"If every vertex in G is connected with other vertices then graph is called", opts:["An empty graph","A cycle graph","A complete graph","A bipartite"], ans:"A complete graph" },
+];
+
+const models = { modelA: mA, modelB: mB, modelC: mC }
+
+// ==================== SHUFFLE ====================
+function shuf(arr) {
+  const s = [...arr];
+  for (let i = s.length-1; i > 0; i--) {
+    const j = Math.floor(Math.random()*(i+1));
+    [s[i],s[j]] = [s[j],s[i]];
+  }
+  return s.map(q => {
+    const o = [...q.opts];
+    const m = [...Array(o.length).keys()];
+    for (let i = m.length-1; i > 0; i--) {
+      const r = Math.floor(Math.random()*(i+1));
+      [m[i],m[r]] = [m[r],m[i]];
+    }
+    return {
+      question: q.q,
+      options: m.map(i => o[i]),
+      correctAnswer: q.ans,
+      qNum: q.qNum,
+      img: q.img || null,
+      imgPage: q.imgPage || null,
+      optsImages: q.optsImages ? m.map(i => q.optsImages[i]) : null
+    };
+  });
+}
+
+// ==================== STATE ====================
+let cm="modelA", sq=[], ua=[], qc_=[], qr=[], ci=0, ac=false, an=false, wl=[];
+const el = id => document.getElementById(id);
+const ts=el("total-questions"), cs=el("current-question"), qn=el("q-number"),
+  pi=el("pdf-id-header"), qt=el("question-text"), ia=el("img-area"),
+  oc=el("options-container"), cb=el("check-answer-btn"), fd=el("feedback-container"),
+  pb=el("prev-btn"), nb=el("next-btn"), sb=el("submit-btn"),
+  rb=el("restart-btn"), rwb=el("retry-wrong-btn"),
+  qz=el("quiz-container"), rd=el("results"),
+  sv=el("score-value"), tss=el("total-score"),
+  pd=el("progress-indicator"),
+  act=el("auto-check-toggle"), acs=el("auto-check-status"),
+  ant=el("auto-next-toggle"), ans_el=el("auto-next-status"),
+  cp=el("copy-question-btn"), md=el("model-dropdown");
+
+function eh(t) {
+  return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function upd() {
+  Array.from(pd.children).forEach((d,i) => {
+    d.className = "progress-dot";
+    if (i===ci) d.classList.add("current");
+    if (ua[i]!=null && ua[i]!=="") d.classList.add("answered");
+    if (qc_[i]) { d.classList.add("checked"); d.classList.add(qr[i]?"correct-answer":"wrong-answer"); }
+  });
+}
+
+function cp_() {
+  pd.innerHTML = sq.map((_,i) => `<div class="progress-dot" data-index="${i}"></div>`).join("");
+  pd.querySelectorAll(".progress-dot").forEach(d => d.addEventListener("click", () => { ci=+d.dataset.index; sq_(); }));
+  upd();
+}
+
+// ==================== RENDER QUESTION ====================
+function sq_() {
+  const q = sq[ci];
+  qn.textContent = ci+1;
+  cs.textContent = ci+1;
+  pi.textContent = q.qNum;
+  qt.innerHTML = `<div style="white-space:pre-wrap;word-break:break-word;">${eh(q.question)}</div>`;
+
+  // ─── IMG AREA (صور السؤال) ───
+  if (q.img) {
+    ia.innerHTML = `<img src="${q.img}" class="question-img" alt="سؤال ${q.qNum}" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'img-placeholder\\'><span class=\\'img-icon\\'>🖼️</span><div class=\\'img-label\\'>[ فشل تحميل: ${eh(q.img)} ]</div><div class=\\'img-note\\'>تأكد أن الملف موجود في نفس مجلد HTML</div></div>';">`;
+  } else {
+    ia.innerHTML = "";
+  }
+
+  const qc__ = el("question-container");
+  qc__.classList.remove("correct","incorrect");
+  if (qc_[ci]) qc__.classList.add(qr[ci]?"correct":"incorrect");
+
+  // ─── OPTIONS (يدعم الصور في الاختيارات) ───
+  oc.innerHTML = q.options.map((o,i) => {
+    const u = ua[ci], s = u===o, ck = qc_[ci];
+    let cl = "option";
+    if (s) cl += " selected";
+    if (ck) { if (o===q.correctAnswer) cl += " correct"; else if (s) cl += " incorrect"; }
+    
+    // دعم عرض الصور داخل الاختيارات
+    const optImg = q.optsImages && q.optsImages[i];
+    const optContent = optImg 
+        ? `<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+             <img src="${optImg}" style="max-width:80px;max-height:50px;object-fit:contain;border-radius:4px;border:1px solid #ccc;background:#fff;" 
+                  alt="Option ${String.fromCharCode(65+i)}"
+                  onerror="this.style.display='none'">
+             <span style="font-size:0.75rem;color:var(--text-secondary);">(${eh(o)})</span>
+           </div>`
+        : `<div class="option-text">${eh(o)}</div>`;
+    
+    return `<div class="${cl}">
+              <div class="option-number">${String.fromCharCode(65+i)}</div>
+              ${optContent}
+            </div>`;
+  }).join("");
+  oc.querySelectorAll(".option").forEach((od,i) => { if (!qc_[ci]) od.addEventListener("click", () => so(q.options[i])); });
+
+  const ha = ua[ci]!=null && ua[ci]!=="";
+  cb.disabled = !ha;
+  cb.textContent = qc_[ci] ? "✓ Checked" : "Check Answer";
+  
+  // إخفاء أو إظهار زر التحقق بناءً على حالة الـ auto-check
+  if (ac) {
+    cb.style.display = "none";
+  } else {
+    cb.style.display = "block";
+  }
+
+  if (qc_[ci]) {
+    fd.style.display = "block";
+    const ok = qr[ci];
+    fd.className = `feedback-container ${ok?"feedback-correct":"feedback-incorrect"}`;
+    fd.innerHTML = ok ? "✓ Correct!" : `✗ Incorrect — answer: <strong>${eh(q.correctAnswer)}</strong>`;
+  } else {
+    fd.style.display = "none";
+  }
+
+  pb.disabled = ci===0;
+  nb.disabled = ci===sq.length-1;
+  cp.classList.remove("copied");
+  cp.textContent = "📋 Copy";
+  upd();
+}
+
+function so(o) {
+  if (qc_[ci]) return;
+  ua[ci] = o;
+  sq_();
+  if (ac) ca();
+}
+
+function ca() {
+  const u = ua[ci];
+  if (u==null||u==="") return;
+  qc_[ci] = true;
+  qr[ci] = u===sq[ci].correctAnswer;
+  sq_();
+  if (an && qr[ci] && ci<sq.length-1) setTimeout(() => { ci++; sq_(); }, 600);
+}
+
+function gn() { if (ci<sq.length-1) { ci++; sq_(); } }
+
+function cc() {
+  const q = sq[ci];
+  let t = `Q${ci+1} (Q#${q.qNum}):\n${q.question}\n\n`;
+  q.options.forEach((o,i) => t += `${String.fromCharCode(65+i)}. ${o}\n`);
+  if (qc_[ci]) t += `\nAnswer: ${q.correctAnswer}`;
+  navigator.clipboard?.writeText(t).then(sc2).catch(() => fc2(t));
+}
+function fc2(t) {
+  const ta = document.createElement("textarea");
+  ta.value = t; ta.style.position="fixed"; ta.style.left="-9999px";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); sc2(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+function sc2() {
+  cp.classList.add("copied"); cp.textContent="✓ Copied";
+  setTimeout(() => { cp.classList.remove("copied"); cp.textContent="📋 Copy"; }, 1500);
+}
+
+function sub() {
+  let sc=0, co=0, inc=0, un=0, lst=[];
+  sq.forEach((q,i) => {
+    const u = ua[i];
+    if (u==null||u==="") { un++; lst.push({question:q.question,qNum:q.qNum,userAnswer:"Not answered",correctAnswer:q.correctAnswer}); }
+    else if (u===q.correctAnswer) { sc++; co++; }
+    else { inc++; lst.push({question:q.question,qNum:q.qNum,userAnswer:u,correctAnswer:q.correctAnswer}); }
+  });
+  sv.textContent=sc; tss.textContent=sq.length;
+  el("stat-correct").textContent=co;
+  el("stat-incorrect").textContent=inc;
+  el("stat-unanswered").textContent=un;
+  el("stat-percentage").textContent=Math.round(sc/sq.length*100)+"%";
+  const id_=el("incorrect-answers");
+  id_.innerHTML = lst.length ? "" : '<p style="text-align:center;font-weight:600;padding:14px;">🎉 All correct!</p>';
+  if (lst.length) {
+    wl = lst; rwb.style.display="block";
+    lst.forEach(item => {
+      const d=document.createElement("div"); d.className="incorrect-item";
+      d.innerHTML=`<div class="question-review">Q#${item.qNum}: ${eh(item.question)}</div><div class="your-answer">Your answer: ${eh(item.userAnswer)}</div><div class="correct-answer-text">Correct: ${eh(item.correctAnswer)}</div>`;
+      id_.appendChild(d);
+    });
+  } else rwb.style.display="none";
+  qz.style.display="none"; rd.style.display="block";
+}
+
+function rw() {
+  if (!wl.length) return;
+  sq = wl.map(item => {
+    const oq = models[cm].find(q => q.qNum===item.qNum);
+    if (oq) {
+      const o=[...oq.opts], m=[...Array(o.length).keys()];
+      for (let i=m.length-1;i>0;i--) { const r=Math.floor(Math.random()*(i+1)); [m[i],m[r]]=[m[r],m[i]]; }
+      return { question:oq.q, options:m.map(i=>o[i]), correctAnswer:oq.ans, qNum:oq.qNum, img:oq.img||null, imgPage:oq.imgPage||null, optsImages:oq.optsImages ? m.map(i=>oq.optsImages[i]) : null };
+    }
+    return item;
+  });
+  ua=new Array(sq.length).fill(null); qc_=new Array(sq.length).fill(false); qr=new Array(sq.length).fill(null);
+  ci=0; ts.textContent=sq.length; cs.textContent="1"; cp_(); sq_(); qz.style.display="block"; rd.style.display="none";
+}
+
+function rst(mid) {
+  cm=mid; wl=[];
+  sq=shuf(models[cm]);
+  ua=new Array(sq.length).fill(null); qc_=new Array(sq.length).fill(false); qr=new Array(sq.length).fill(null);
+  ci=0; ts.textContent=sq.length; cs.textContent=ci+1; cp_(); sq_();
+  qz.style.display="block"; rd.style.display="none";
+  document.querySelectorAll(".model-btn").forEach(b => b.classList.toggle("active", b.dataset.model===cm));
+  md.value=cm;
+}
+
+// Event listeners
+pb.addEventListener("click", () => { if(ci>0) { ci--; sq_(); } });
+nb.addEventListener("click", gn);
+sb.addEventListener("click", sub);
+rb.addEventListener("click", () => rst(cm));
+rwb.addEventListener("click", rw);
+cb.addEventListener("click", ca);
+cp.addEventListener("click", cc);
+act.addEventListener("change", () => { ac=act.checked; acs.textContent=ac?"ON":"OFF"; sq_(); });
+ant.addEventListener("change", () => { an=ant.checked; ans_el.textContent=an?"ON":"OFF"; });
+document.querySelectorAll(".model-btn").forEach(b => b.addEventListener("click", () => rst(b.dataset.model)));
+md.addEventListener("change", function() { rst(this.value); });
+
+document.addEventListener("keydown", e => {
+  if (e.key==="ArrowRight" && ci<sq.length-1) { ci++; sq_(); }
+  if (e.key==="ArrowLeft" && ci>0) { ci--; sq_(); }
+  const km={"1":0,"2":1,"3":2,"4":3};
+  if (km[e.key]!==undefined && oc.children[km[e.key]] && !qc_[ci]) so(sq[ci].options[km[e.key]]);
+  if ((e.key==="c"||e.key==="C"||e.key==="ؤ") && !cb.disabled && !ac) ca();
+  if (e.key==="Enter") sub();
+});
+
+// Touch swipe
+(function(el,cb_) {
+  let sx,sy;
+  el.addEventListener("touchstart", e => { sx=e.touches[0].clientX; sy=e.touches[0].clientY; }, {passive:true});
+  el.addEventListener("touchend", e => {
+    if(!sx||!sy) return;
+    const ex=e.changedTouches[0].clientX, ey=e.changedTouches[0].clientY;
+    if(Math.abs(ex-sx)>50 && Math.abs(ey-sy)<100) cb_(ex<sx?"left":"right");
+    sx=sy=null;
+  }, {passive:true});
+})(el("question-container"), dir => {
+  if(dir==="left" && ci<sq.length-1) { ci++; sq_(); }
+  else if(dir==="right" && ci>0) { ci--; sq_(); }
+});
+
+// Init
+rst("modelA");
+
+})();
+</script>
+</body>
+</html>
